@@ -1,0 +1,7 @@
+/target/
+/dist/
+/wheel-data/
+__pycache__/
+*.egg-info/
+.DS_Store
+darkelf_links_*.txt

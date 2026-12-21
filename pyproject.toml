@@ -1,75 +1,21 @@
 [build-system]
-requires = ["setuptools>=82.0.1"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools]
-include-package-data = true
-
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["darkelf_cli*"]
+requires = ["maturin>=1.8,<2"]
+build-backend = "maturin"
 
 [project]
 name = "darkelf-cli"
-version = "1.0.5"
-description = "Darkelf CLI — Secure, privacy-focused command-line web browser"
-
-authors = [
-    { name = "Dr. Kevin Moore" }
-]
-
+version = "2.0.0"
+description = "Native Rust terminal web browser"
 readme = "README.md"
-license = { file = "LICENSE.md" }
-
+license = "LGPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.txt"]
 requires-python = ">=3.11"
-
-dependencies = [
-    "requests>=2.32",
-    "beautifulsoup4>=4.12",
-    "rich>=13.9",
-]
-
-keywords = [
-    "browser",
-    "cli",
-    "privacy",
-    "security",
-    "terminal",
-    "osint",
-    "duckduckgo",
-]
-
-classifiers = [
-    "Development Status :: 5 - Production/Stable",
-
-    "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
-
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-
-    "Operating System :: MacOS",
-    "Operating System :: Microsoft :: Windows",
-    "Operating System :: POSIX :: Linux",
-
-    "Environment :: Console",
-
-    "Topic :: Internet :: WWW/HTTP :: Browsers",
-    "Topic :: Security",
-]
+authors = [{ name = "Dr. Kevin Moore" }]
+keywords = ["browser", "terminal", "privacy", "rust"]
 
 [project.urls]
-Homepage = "https://github.com/Darkelf2024/darkelf-cli"
-Repository = "https://github.com/Darkelf2024/darkelf-cli"
+Repository = "https://github.com/Darkelf-Labs/Darkelf-CLI-Browser"
 
-[project.scripts]
-darkelf-cli = "darkelf_cli:main"
-
-[tool.ruff]
-line-length = 127
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F"]
-
-[tool.ruff.lint.per-file-ignores]
-"main.py" = ["E402"]
+[tool.maturin]
+bindings = "bin"
+include = [{path = "THIRD_PARTY_NOTICES.txt", format = "sdist"}, {path = "PORTING.md", format = "sdist"}]

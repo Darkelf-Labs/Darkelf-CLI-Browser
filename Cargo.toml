@@ -1,0 +1,22 @@
+[package]
+name = "darkelf-cli"
+version = "2.0.0"
+edition = "2024"
+description = "Darkelf terminal web browser"
+license = "LGPL-3.0-or-later"
+repository = "https://github.com/Darkelf-Labs/Darkelf-CLI-Browser"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
+fastrand = "2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+scraper = "0.29"
+url = "2"
+unicode-width = "0.2"
+
+[profile.release]
+lto = "thin"
+strip = true

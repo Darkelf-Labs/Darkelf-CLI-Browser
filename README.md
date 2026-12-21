@@ -2,7 +2,7 @@
 
 > A privacy-focused command-line web browser for the terminal.
 
-Darkelf CLI is a lightweight terminal web browser written in Python that provides a fast, keyboard-driven browsing experience. It features DuckDuckGo search, multiple browsing modes, page rendering, tab management, history, Markdown rendering, customizable themes, and privacy-oriented networking features—all without requiring a graphical interface.
+Darkelf CLI is a lightweight terminal web browser written in native Rust that provides a fast, keyboard-driven browsing experience. It features DuckDuckGo search, multiple browsing modes, page rendering, tab management, history, Markdown rendering, customizable themes, and privacy-oriented networking features—all without requiring a graphical interface.
 
 ---
 
@@ -10,7 +10,7 @@ Darkelf CLI is a lightweight terminal web browser written in Python that provide
 
 * 🌐 Terminal-based web browser
 * 🔍 DuckDuckGo HTML search
-* 🔗 Open any HTTP or HTTPS URL
+* 🔗 Open HTTP or HTTPS pages (standard ports, unsafe local destinations blocked)
 * 📄 Readable page rendering
 * 🔖 Link extraction and navigation
 * 📚 Browsing history
@@ -33,7 +33,7 @@ Darkelf CLI is a lightweight terminal web browser written in Python that provide
 Install from PyPI:
 
 ```bash
-pip install darkelf-cli
+pipx install darkelf-cli
 ```
 ---
 
@@ -115,7 +115,7 @@ Darkelf CLI includes several built-in themes.
 * Hacker
 * Light
 
-Themes can be changed at runtime while browsing.
+Themes can be changed at runtime while browsing. Blue is the original default. The original Rich ANSI color roles are ported to Rust; terminal palette settings control their displayed colors.
 
 ---
 
@@ -124,39 +124,82 @@ Themes can be changed at runtime while browsing.
 Darkelf CLI includes several privacy-oriented capabilities designed to reduce unnecessary information leakage during normal browsing.
 
 * Randomized User-Agent headers
-* Randomized Accept-Language headers
+* Explicit Accept-Language for text browsing
 * Configurable request delays
 * Session isolation
 * Optional stealth mode
 * Tracker detection and blocking
 * Minimal logging outside debug mode
 
-These features are intended to help reduce browser fingerprinting and improve privacy while browsing.
+These features minimize some exposure; they do not guarantee anonymity or fingerprint resistance.
 
 ---
+
+# Networking
+
+Ordinary HTTP(S) networking is used by default, as in the original Python
+CLI. No bundled proxy or Tor process is required. External websites can
+see your IP address even when stealth request mode is enabled.
+
+```bash
+darkelf-cli --check-search
+darkelf-cli --browser
+```
+
+DuckDuckGo HTML/Lite and Brave fallback search providers may reject requests.
+Challenges are reported clearly rather than bypassed. HTTP redirects and
+response sizes are bounded; TLS certificates are validated. Onion addresses
+are unsupported. No JavaScript or page subresources are executed.
+
+## Compare themes offline
+
+```bash
+darkelf-cli --preview-interface --theme blue
+darkelf-cli --preview-interface --theme dark
+darkelf-cli --preview-interface --theme hacker
+darkelf-cli --preview-interface --theme light
+```
 
 # Requirements
 
-* Python 3.11 or newer
-
-Dependencies:
-
-* requests
-* beautifulsoup4
-* rich
-
----
+Python 3.11+ is needed for pipx packaging, not for the native executable.
+Rust is needed to build from source.
 
 # Project Layout
 
 ```text
 darkelf-cli/
-├── darkelf_cli.py
+├── Cargo.toml
+├── Cargo.lock
+├── src/
+│   ├── main.rs
+│   └── browser.rs
+├── tools/
 ├── pyproject.toml
 ├── README.md
-├── LICENSE.md
-└── .gitignore
+├── RELEASE_NOTES.md
+├── PORTING.md
+└── LICENSE
 ```
+
+Maturin packages the native Rust executable. The build-only Python helper
+collects dependency license notices. No Python browser, requests, BeautifulSoup or Rich
+runtime remains. Markdown is rendered as native formatted text, not a complete
+Rich renderer.
+
+```bash
+cargo fmt --all
+cargo test --locked --all-targets
+cargo clippy --locked --all-targets -- -D warnings
+cargo audit --deny warnings
+python3 tools/collect-rust-notices.py
+cargo build --release --locked
+```
+
+GitHub Actions builds the five supported native wheels plus the source
+distribution, tests the installed wheel executable, and publishes via
+the existing PyPI Trusted Publisher workflow after a release tag. Validate
+the live browser and all four themes locally before pushing a tag.
 
 ---
 
