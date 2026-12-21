@@ -192,7 +192,7 @@ cargo fmt --all
 cargo test --locked --all-targets
 cargo clippy --locked --all-targets -- -D warnings
 cargo audit --deny warnings
-python3 tools/collect-rust-notices.py
+cargo metadata --locked --format-version 1 | python3 tools/collect-rust-notices.py
 cargo build --release --locked
 ```
 

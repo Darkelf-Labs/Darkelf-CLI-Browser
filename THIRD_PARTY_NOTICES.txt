@@ -1,5 +1,5 @@
 Darkelf CLI 2.0.0 — Rust dependency notices
-Generated from the resolved Cargo dependency graph; review applicable license obligations.
+Generated from the resolved Cargo dependency graph.
 
 ============================================================================
 anstream 1.0.1
